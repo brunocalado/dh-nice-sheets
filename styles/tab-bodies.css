@@ -237,10 +237,27 @@
         color: var(--nice-gold);
         border-color: var(--nice-line);
       }
+
+      /* A vault card's recall button: a pill in the Stress color, because it says what it costs. */
+      &.nice-recall {
+        width: auto;
+        gap: 5px;
+        padding: 0 9px;
+        border-radius: 12px;
+        font-size: var(--font-size-12);
+        font-weight: 600;
+        white-space: nowrap;
+
+        &:not(:hover) {
+          color: var(--nice-stress-glow);
+          border-color: color-mix(in srgb, var(--nice-stress) 70%, transparent);
+          background: color-mix(in srgb, var(--nice-stress) 18%, transparent);
+        }
+      }
     }
   }
 
-  .inventory-item:hover .inventory-item-header .controls > a:not(:hover) {
+  .inventory-item:hover .inventory-item-header .controls > a:not(:hover, .nice-recall) {
     color: var(--nice-accent);
     border-color: var(--nice-panel-border);
   }

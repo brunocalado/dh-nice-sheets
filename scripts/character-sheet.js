@@ -39,6 +39,8 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
  *   and `.character-details`, the heritage context menu's selector.
  * - The loadout and vault pass `showActions=true` to `daggerheart.inventory-items`, as the system's
  *   own loadout does since 2.13, so domain cards show their action buttons.
+ * - Domain cards: `system.recallCost`, `system.inVault` and `system.toggleVault(event, toVault,
+ *   isRecall)`, which asks for the Stress in a dialog of its own when `isRecall` is set.
  * - Coins drag from `.currency[data-currency] .drag-handle` (the base actor sheet's `dragDrop` and
  *   `_onDragStart`).
  * - Action names in the templates, among them `toggleArmorMangement` (the system's spelling).
@@ -177,6 +179,7 @@ export function defineNiceCharacterSheet() {
         niceLevelUp: NiceCharacterSheet.#onLevelUp,
         viewLevelups: NiceCharacterSheet.#onViewLevelUps,
         niceToggleFavorite: NiceCharacterSheet.#onToggleFavorite,
+        niceRecallCard: NiceCharacterSheet.#onRecallCard,
         niceToggleCollapse: NiceCharacterSheet.#onToggleCollapse,
         niceToggleGroup: toggleGroup,
         niceToggleResource: NiceCharacterSheet.#onToggleResource,
@@ -688,6 +691,16 @@ export function defineNiceCharacterSheet() {
     }
 
     /**
+     * Recall a card from the vault for its Stress cost, as the system's context menu entry does.
+     * The row's arrow still moves it for free, which is the rule during downtime.
+     * @this {NiceCharacterSheet}
+     * @type {ApplicationClickAction}
+     */
+    static async #onRecallCard(event, target) {
+      await this.itemFromTarget(target)?.system.toggleVault(event, false, true);
+    }
+
+    /**
      * Collapse the sheet to its sidebar, or expand it back. Only the window class and width change,
      * so nothing re-renders: the sidebar always carries the traits strip and the Hope card, and
      * the CSS shows them while collapsed. The choice is saved per actor in this browser.
@@ -872,7 +885,10 @@ export function defineNiceCharacterSheet() {
       if (this.document.testUserPermission(game.user, "LIMITED", { exact: true })) return;
       // No vitals when the sheet's additions failed (see _prepareContext).
       if (context.nice.hitPoints) this.#vitals.sync(this.document, this.element);
-      if (this.isEditable) this.#addFavoriteStars();
+      if (this.isEditable) {
+        this.#addFavoriteStars();
+        this.#addRecallButtons();
+      }
       this.element.querySelector(".nice-notes textarea")
         ?.addEventListener("input", event => this.#saveNotes(event.target.value));
       // Long item names are cut at 30 characters; the full name is in the item tooltip. Only the
@@ -939,6 +955,27 @@ export function defineNiceCharacterSheet() {
         star.firstElementChild.classList.toggle("fa-solid", favorite);
         star.firstElementChild.classList.toggle("fa-regular", !favorite);
         star.dataset.tooltip = `DH_NICE_SHEETS.Favorite.${favorite ? "remove" : "add"}`;
+      }
+    }
+
+    /**
+     * Give each vault card with a recall cost a button that pays it. Added here like the favorite
+     * star, and rebuilt on every pass because the cost or the card's place may have changed.
+     */
+    #addRecallButtons() {
+      for (const row of this.element.querySelectorAll(".tab.loadout .inventory-item[data-item-id]")) {
+        const controls = row.querySelector(".controls");
+        const card = this.document.items.get(row.dataset.itemId);
+        const cost = card?.system.inVault ? card.system.recallCost : 0;
+        controls?.querySelector(":scope > .nice-recall")?.remove();
+        if (!controls || !(cost > 0)) continue;
+        const button = document.createElement("a");
+        button.className = "nice-recall";
+        button.dataset.action = "niceRecallCard";
+        button.dataset.tooltip = game.i18n.format("DH_NICE_SHEETS.Recall.tooltip", { cost });
+        button.innerHTML = '<i class="fa-solid fa-bolt" inert></i>';
+        button.append(`${game.i18n.localize("DAGGERHEART.APPLICATIONS.ContextMenu.recall")} ${cost}`);
+        controls.prepend(button);
       }
     }
   };

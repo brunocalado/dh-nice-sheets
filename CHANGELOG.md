@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Added] Cards in the Vault have a Recall button that marks their Stress cost and moves them to the loadout.
+
 # 0.3.6
 
 - [Fixed] With Daggerheart 2.13, domain cards in the Loadout and Vault show their action buttons, like the system's sheet.

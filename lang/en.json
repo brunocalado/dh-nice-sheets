@@ -16,6 +16,9 @@
       "add": "Add to favorites",
       "remove": "Remove from favorites"
     },
+    "Recall": {
+      "tooltip": "Mark {cost} Stress and move this card to your loadout"
+    },
     "Collapse": {
       "collapse": "Collapse to the sidebar",
       "expand": "Expand the sheet"
