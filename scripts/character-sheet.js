@@ -26,7 +26,9 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
  *   their own dependencies in levelup.js.
  * - PARTS ids: the system prepares each part's context by its id, so ours keep the system's names.
  * - Keys of the system's render context: tabs, attributes, equippedItems, inventory (its
- *   `sections` and `currencies`), featureGroups, background, connections, isDeath.
+ *   `sections` and `currencies`), featureGroups, background, connections, isDeath, beastformActive
+ *   (the `beastform` effect, if any).
+ * - A Beastform puts its art on the character's prototype token, and the token's own back when it ends.
  * - Settings and schema: `variantRules.massiveDamage`, `LevelTiers` tiers' `levels.end`, and the
  *   party schema's `tagTeam.initiator.cost`.
  * - The Tag Team button opens `game.system.api.applications.dialogs.TagTeamDialog(party)`, the
@@ -443,8 +445,7 @@ export function defineNiceCharacterSheet() {
         loadoutSlot: system.loadoutSlot,
         hasParties: this.document.parties.size > 0,
         manyParties: this.document.parties.size > 1,
-        // The art is a faint backdrop behind the whole sheet; the placeholder silhouette is skipped.
-        backdrop: this.document.img !== CONST.DEFAULT_TOKEN ? this.document.img : null,
+        backdrop: this.#backdrop(context.beastformActive),
         // Keyed: the system's drag reads the currency key off the chip.
         currencies: Object.entries(context.inventory?.currencies ?? {})
           .filter(([, currency]) => currency.enabled)
@@ -453,6 +454,21 @@ export function defineNiceCharacterSheet() {
           .filter(item => item.getFlag(MODULE_ID, FLAGS.favorite) && !inSidebar.has(item.id))
           .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang))
       };
+    }
+
+    /**
+     * The faint art behind the whole sheet: the character's, or the Beastform's while transformed.
+     * The system puts the form's images on the prototype token, in the ring's subject when the token
+     * uses the dynamic ring; with the ring off that subject may still be a stock icon, so it is read
+     * only then. Placeholder silhouettes and unresolved wildcard paths are skipped.
+     * @param {ActiveEffect} [transformed]  The active `beastform` effect.
+     * @returns {string|null}
+     */
+    #backdrop(transformed) {
+      const usable = src => (src && src !== CONST.DEFAULT_TOKEN && !src.includes("*") ? src : null);
+      const { ring, texture } = this.document.prototypeToken;
+      const form = transformed && ((ring.enabled && usable(ring.subject.texture)) || usable(texture.src));
+      return form || usable(this.document.img);
     }
 
     /**
