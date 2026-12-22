@@ -12,7 +12,9 @@ What changes is the layout. Hit Points, Stress and Armor stay in view in a sideb
 
 The sidebar holds the numbers you check during a fight. Hit Points, Stress and Armor Slots are cards with a ring around an icon, one segment per slot and the count in the gap at the bottom. A left click on a card marks one, and a right click clears one. Extra resources, the ones the GM adds in the homebrew settings and the ones a feature grants, appear under Armor as tracks of their own. Below them are Evasion, Proficiency and the damage thresholds, with the Hit Points each band costs. When the Massive Damage variant rule is on, a fourth band shows the value that marks 4 Hit Points.
 
-Further down the sidebar lists your favorites, your equipped weapons and armor, the domain cards in your loadout, and your experiences, each with a button that sends it to chat.
+Further down, the sidebar lists your favorites, your equipped weapons, the domain cards in your loadout, and your experiences. Equipped armor is listed too when it has an action to use. Each experience has a button that sends it to chat, and the other items have that option in their menu. Drag the favorites to put them in the order you want. New ones go to the end.
+
+The burst button on an equipped weapon rolls only its damage, both here and in the Inventory tab. With no weapon equipped, the unarmed attack in the sidebar has the same button.
 
 The header has the character's class, subclass, community and ancestry, the domains, the level, and Hope. Click a heritage name to open its item. The Tag Team icon at the end of the Hope row lights up when the character has the Hope a Tag Team costs (3 in the system's default), and a click opens the system's Tag Team window for the character's party. A character in no party gets a chat card asking the table for one instead. Nothing is spent by the click. The buttons on the right start a short or a long rest, and open the party when the character is in one. A character in more than one party gets a small plus on that button, and a click lists the parties to pick from.
 
@@ -20,7 +22,7 @@ The header has the character's class, subclass, community and ancestry, the doma
 
 Each trait plaque takes its material from where the value ranks among the character's own traits. The lowest is cracked iron, the highest is gold with a crest on top, and the values between are steel, bronze and brass. Equal values always get the same material. The spellcasting trait is violet glass, with a ring of light turning around its border. Click a plaque to roll that trait. Hold the mouse over it to see three things the trait is used for, such as Sprint, Leap and Maneuver for Agility.
 
-When Hit Points, Stress or Armor change, the card shakes and turns red for a loss, and lifts and turns green for a recovery. Gaining Hope lights up the character's art for a moment.
+When Hit Points, Stress or Armor change, the card shakes and turns red for a loss, and lifts and turns green for a recovery. Gaining Hope lights up the character's art for a moment. While the character is in Beastform, the background shows the form's art instead.
 
 <p align="center"><img width="900" src="docs/sheet-features.webp" alt="The Nice Sheet on the Features tab, with the resources sidebar on the left and the traits, Hope and tabs on the right"></p>
 
@@ -31,6 +33,12 @@ Clicking the level medal asks before raising the level, then opens the level-up 
 The level-up manager is the system's, in the sheet's style. Each advancement is a row with one gem per pick, and clicking the gem or the row's text takes it. The line above the tiers counts the picks the level has left. The choices tab lists what those picks still need, such as a trait or a domain card, one numbered step at a time, and the footer says what is missing before you can move on.
 
 <p align="center"><img width="900" src="docs/sheet-levelup.webp" alt="The level-up manager at level 6, with the picks already taken in tiers 2 and 3, tier 3 lit as the current tier and tier 4 dimmed"></p>
+
+## Features and domain cards
+
+A feature or a loadout card that costs Hope shows the cost in a gem on its row. The gem is lit while the character has enough Hope to pay.
+
+The Loadout tab lists the cards in the loadout and, below them, the ones in the vault. A vault card with a recall cost has a **Recall** button with that number on it, which marks the Stress and moves the card to the loadout. The arrow on the row moves the card without marking Stress, as the rules allow during downtime.
 
 ## Inventory and containers
 
@@ -125,7 +133,7 @@ Download the [latest release](https://github.com/brunocalado/dh-nice-sheets/rele
 https://github.com/brunocalado/dh-nice-sheets/releases/latest/download/module.json
 ```
 
-It needs Foundry VTT v14 and the Daggerheart system, version 2.12.0 or later.
+It needs Foundry VTT v14 and the Daggerheart system, version 2.13.6 or later.
 
 ## ⚖️ Credits & License
 
