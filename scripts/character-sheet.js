@@ -945,9 +945,11 @@ export function defineNiceCharacterSheet() {
         clear();
         this.#draggedFavorite = null;
       };
+      // Captured, because core's DragDrop stops the event at the row when the drag starts on the
+      // item's icon: the browser has already filled `dataTransfer` with the image by then.
       this.element.addEventListener("dragstart", event => {
         this.#draggedFavorite = (this.isEditable && rowOf(event)?.dataset.itemId) || null;
-      });
+      }, { capture: true });
       this.element.addEventListener("dragover", event => {
         clear();
         const row = this.#draggedFavorite && rowOf(event);
