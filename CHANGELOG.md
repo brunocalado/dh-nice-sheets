@@ -1,4 +1,4 @@
-# Unreleased
+# 0.4.0
 
 - [Breaking][Changed] Requires Daggerheart 2.13.6.
 - [Added] Cards in the Vault have a Recall button that marks their Stress cost and moves them to the loadout.
