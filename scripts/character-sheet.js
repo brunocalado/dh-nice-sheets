@@ -41,6 +41,7 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
  *   own loadout does since 2.13, so domain cards show their action buttons.
  * - Domain cards: `system.recallCost`, `system.inVault` and `system.toggleVault(event, toVault,
  *   isRecall)`, which asks for the Stress in a dialog of its own when `isRecall` is set.
+ * - An item's `system.actions`, and each action's `cost` entries (`key`, `value`).
  * - Coins drag from `.currency[data-currency] .drag-handle` (the base actor sheet's `dragDrop` and
  *   `_onDragStart`).
  * - Action names in the templates, among them `toggleArmorMangement` (the system's spelling).
@@ -889,6 +890,7 @@ export function defineNiceCharacterSheet() {
         this.#addFavoriteStars();
         this.#addRecallButtons();
       }
+      this.#addHopeCosts();
       this.element.querySelector(".nice-notes textarea")
         ?.addEventListener("input", event => this.#saveNotes(event.target.value));
       // Long item names are cut at 30 characters; the full name is in the item tooltip. Only the
@@ -976,6 +978,30 @@ export function defineNiceCharacterSheet() {
         button.innerHTML = '<i class="fa-solid fa-bolt" inert></i>';
         button.append(`${game.i18n.localize("DAGGERHEART.APPLICATIONS.ContextMenu.recall")} ${cost}`);
         controls.prepend(button);
+      }
+    }
+
+    /**
+     * Show what each feature and loadout card costs in Hope, as one gem with the number inside: a
+     * gem per Hope would make a row of six. It is lit while the character can pay. Shown to every
+     * viewer, since it informs and does nothing. No item of the system mixes different Hope costs;
+     * the highest one breaks the tie if a homebrew item does. A scalable cost holds its minimum.
+     */
+    #addHopeCosts() {
+      const hope = this.#vitals.shown(this.document, "hope");
+      for (const row of this.element.querySelectorAll(":is(.tab.features, .tab.loadout) .inventory-item[data-item-id]")) {
+        row.querySelector(".nice-hope-cost")?.remove();
+        const item = this.document.items.get(row.dataset.itemId);
+        if (!item || item.system.inVault) continue;
+        const costs = [...(item.system.actions ?? [])].flatMap(action => action.cost ?? []);
+        const cost = Math.max(0, ...costs.filter(c => c.key === "hope").map(c => c.value));
+        if (!cost) continue;
+        const gem = document.createElement("span");
+        gem.className = "nice-hope-cost";
+        gem.classList.toggle("lit", hope >= cost);
+        gem.dataset.tooltip = game.i18n.format("DH_NICE_SHEETS.HopeCost.tooltip", { cost });
+        gem.innerHTML = `<svg viewBox="0 0 24 24" inert><path d="M12 .8 23.2 12 12 23.2 .8 12Z"/><text x="12" y="16.4" text-anchor="middle">${Number(cost)}</text></svg>`;
+        row.querySelector(".controls")?.before(gem);
       }
     }
   };

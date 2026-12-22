@@ -1,6 +1,7 @@
 # Unreleased
 
 - [Added] Cards in the Vault have a Recall button that marks their Stress cost and moves them to the loadout.
+- [Added] Features and loadout cards that cost Hope show the cost in a gem, lit while you have enough.
 
 # 0.3.6
 

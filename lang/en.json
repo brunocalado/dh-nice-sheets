@@ -19,6 +19,9 @@
     "Recall": {
       "tooltip": "Mark {cost} Stress and move this card to your loadout"
     },
+    "HopeCost": {
+      "tooltip": "Costs {cost} Hope"
+    },
     "Collapse": {
       "collapse": "Collapse to the sidebar",
       "expand": "Expand the sheet"
