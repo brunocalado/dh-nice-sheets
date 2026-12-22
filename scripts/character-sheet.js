@@ -17,7 +17,7 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
 
 /*
  * What this sheet relies on from the Daggerheart system beyond its document data, checked against
- * 2.13.0. None of it is documented API, so when a system update breaks the sheet, start here:
+ * 2.13.6. None of it is documented API, so when a system update breaks the sheet, start here:
  * - Class paths: `game.system.api.applications.sheets.actors.Character` and
  *   `.sheetConfigs.CharacterSettings`.
  * - The `settingSheet` getter of the system's actor sheet, overridden to swap in our settings window.
@@ -963,7 +963,7 @@ export function defineNiceCharacterSheet() {
 
     /**
      * Show a trait's verbs after the delay, or at once when another plaque's just closed.
-     * Reads `CONFIG.DH.ACTOR.abilities[key].verbs`, a Daggerheart internal (checked against 2.10.13).
+     * Reads `CONFIG.DH.ACTOR.abilities[key].verbs`, a Daggerheart internal (checked against 2.13.6).
      * @param {HTMLElement} target  The hovered `.nice-trait`.
      */
     #queueVerbs(target) {

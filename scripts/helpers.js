@@ -79,7 +79,7 @@ export function describeTraits(attributes) {
 /**
  * The system's traits of a character, labelled and marked for the spellcast trait, as
  * describeTraits takes them. Reads `CONFIG.DH.ACTOR.abilities` and `system.spellcastModifierTrait`,
- * which are Daggerheart internals (checked against 2.10.13).
+ * which are Daggerheart internals (checked against 2.13.6).
  * @param {Actor} actor
  * @param {Record<string, object>} [traits]  Defaults to the prepared traits; pass `_source.system.traits` for base values.
  */

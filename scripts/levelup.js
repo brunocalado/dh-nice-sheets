@@ -11,7 +11,7 @@ import { MODULE_ID, TEMPLATE_PATH } from "./constants.js";
 /*
  * The system's level-up windows with our templates for the tiers and the choices. Everything else
  * (the form, the summary, the footer, drops, Tagify) is the system's. What the templates keep from
- * the system's markup, checked against 2.10.13:
+ * the system's markup, checked against 2.13.6:
  * - `input.selection-checkbox` with its `data-*` attributes: the system listens for `change` on it
  *   and reads the pick from the dataset. Ours are hidden inside the gems that toggle them.
  * - `.levelup-trait-increases` and `.levelup-experience-increases`, which the system turns into
