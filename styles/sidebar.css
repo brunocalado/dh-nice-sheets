@@ -727,6 +727,17 @@
     }
   }
 
+  /* Where a dragged favorite will land. */
+  .favorites-section .inventory-item-compact {
+    &.nice-drop-before {
+      box-shadow: 0 -2px 0 var(--nice-gold);
+    }
+
+    &.nice-drop-after {
+      box-shadow: 0 2px 0 var(--nice-gold);
+    }
+  }
+
   .experience-list {
     display: flex;
     flex-direction: column;

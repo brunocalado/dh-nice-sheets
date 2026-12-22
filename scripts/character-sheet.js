@@ -47,6 +47,8 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
  * - Damage alone, as the system's "Damage" menu entry rolls it: `attack.prepareConfig(event)`, then
  *   `attack.workflow.get("damage").execute(config, null, true)`. The character's own attack (unarmed
  *   or the Beastform's) sits on a `[data-type="attack"]` row.
+ * - Its compact rows are draggable, and a drop reaches `_onDropItem(event, item)` with the event's
+ *   target inside the row under the pointer.
  * - Coins drag from `.currency[data-currency] .drag-handle` (the base actor sheet's `dragDrop` and
  *   `_onDragStart`).
  * - Action names in the templates, among them `toggleArmorMangement` (the system's spelling).
@@ -276,6 +278,13 @@ export function defineNiceCharacterSheet() {
     #inSidebar = new Set();
 
     /**
+     * Id of the favorite being dragged from the sidebar, for the drop line: `dragover` cannot read
+     * the drag data.
+     * @type {string|null}
+     */
+    #draggedFavorite = null;
+
+    /**
      * Width the window had before it was collapsed, restored on expand. Unset when the sheet was
      * opened already collapsed; the default width is used then.
      * @type {number|undefined}
@@ -450,10 +459,23 @@ export function defineNiceCharacterSheet() {
         currencies: Object.entries(context.inventory?.currencies ?? {})
           .filter(([, currency]) => currency.enabled)
           .map(([key, currency]) => ({ key, ...currency })),
-        favorites: this.document.items
-          .filter(item => item.getFlag(MODULE_ID, FLAGS.favorite) && !inSidebar.has(item.id))
-          .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang))
+        favorites: this.#favorites().filter(item => !inSidebar.has(item.id))
       };
+    }
+
+    /**
+     * Every favorite, in the order the user dragged them to; those never placed follow, by name. The
+     * order is a list of ids on the character. The items' own `sort` would shuffle the Inventory too,
+     * and a number on each item would follow it to another character. Ids of items that are gone or
+     * no longer favorites are ignored, and leave the list at the next drag.
+     * @returns {foundry.documents.Item[]}
+     */
+    #favorites() {
+      const rank = new Map((this.document.getFlag(MODULE_ID, FLAGS.favoriteOrder) ?? []).map((id, index) => [id, index]));
+      const placed = item => rank.get(item.id) ?? rank.size;
+      return this.document.items
+        .filter(item => item.getFlag(MODULE_ID, FLAGS.favorite))
+        .sort((a, b) => placed(a) - placed(b) || a.name.localeCompare(b.name, game.i18n.lang));
     }
 
     /**
@@ -747,6 +769,36 @@ export function defineNiceCharacterSheet() {
     }
 
     /**
+     * Dropping a favorite on another one in the sidebar places it above or below, by the half of the
+     * row under the pointer. Every other drop goes on to the containers and the system.
+     * @inheritdoc
+     */
+    async _onDropItem(event, item) {
+      const row = event.target.closest(".favorites-section [data-item-id]");
+      const target = row && this.document.items.get(row.dataset.itemId);
+      const reorders = this.isEditable && target && item.parent === this.document
+        && item.getFlag(MODULE_ID, FLAGS.favorite) && !this.#inSidebar.has(item.id);
+      if (!reorders) return super._onDropItem(event, item);
+      if (item === target) return null;
+      // Every favorite is written, not only the listed ones, so one that is equipped for now keeps
+      // its place.
+      const ids = this.#favorites().map(favorite => favorite.id).filter(id => id !== item.id);
+      ids.splice(ids.indexOf(target.id) + (NiceCharacterSheet.#dropsBelow(event, row) ? 1 : 0), 0, item.id);
+      await this.document.setFlag(MODULE_ID, FLAGS.favoriteOrder, ids);
+      return item;
+    }
+
+    /**
+     * Whether the pointer is in the lower half of a row.
+     * @param {DragEvent} event
+     * @param {HTMLElement} row
+     */
+    static #dropsBelow(event, row) {
+      const { top, height } = row.getBoundingClientRect();
+      return event.clientY > top + height / 2;
+    }
+
+    /**
      * Collapse the sheet to its sidebar, or expand it back. Only the window class and width change,
      * so nothing re-renders: the sidebar always carries the traits strip and the Hope card, and
      * the CSS shows them while collapsed. The choice is saved per actor in this browser.
@@ -846,6 +898,7 @@ export function defineNiceCharacterSheet() {
       this.#sidebarObserver.disconnect();
       this.#closePartyMenu();
       this.#hideVerbs();
+      this.#draggedFavorite = null;
     }
 
     /**
@@ -872,6 +925,40 @@ export function defineNiceCharacterSheet() {
       this.element.addEventListener("pointerdown", event => {
         if (plaque(event)) this.#hideVerbs();
       });
+      this.#markFavoriteDrops();
+    }
+
+    /**
+     * Draw a line where a dragged favorite would land. The listeners sit on the window element, which
+     * outlives every re-render, and are added rather than assigned: DragDrop owns `ondragover`.
+     */
+    #markFavoriteDrops() {
+      const rowOf = event => event.target.closest?.(".favorites-section [data-item-id]");
+      const clear = () => {
+        for (const row of this.element.querySelectorAll(".nice-drop-before, .nice-drop-after")) {
+          row.classList.remove("nice-drop-before", "nice-drop-after");
+        }
+      };
+      // `drop` ends the drag too: a re-render during it can detach the source row, whose `dragend`
+      // then never gets here.
+      const end = () => {
+        clear();
+        this.#draggedFavorite = null;
+      };
+      this.element.addEventListener("dragstart", event => {
+        this.#draggedFavorite = (this.isEditable && rowOf(event)?.dataset.itemId) || null;
+      });
+      this.element.addEventListener("dragover", event => {
+        clear();
+        const row = this.#draggedFavorite && rowOf(event);
+        if (!row || row.dataset.itemId === this.#draggedFavorite) return;
+        row.classList.add(NiceCharacterSheet.#dropsBelow(event, row) ? "nice-drop-after" : "nice-drop-before");
+      });
+      this.element.addEventListener("dragleave", event => {
+        if (!event.relatedTarget?.closest?.(".favorites-section")) clear();
+      });
+      this.element.addEventListener("drop", end);
+      this.element.addEventListener("dragend", end);
     }
 
     /**

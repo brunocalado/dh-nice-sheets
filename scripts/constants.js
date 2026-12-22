@@ -25,6 +25,8 @@ export const SETTINGS = Object.freeze({
 export const FLAGS = Object.freeze({
   /** On an item: pinned to the sheet's sidebar. */
   favorite: "favorite",
+  /** On a character: ids of its favorite items, in the order the sidebar lists them. */
+  favoriteOrder: "favoriteOrder",
   /** On a character: the free-form text at the top of the Notes tab. */
   notes: "notes",
   /** On a loot item: it holds other items in the Inventory tab. */

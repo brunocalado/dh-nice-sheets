@@ -4,6 +4,7 @@
 - [Added] Features and loadout cards that cost Hope show the cost in a gem, lit while you have enough.
 - [Added] The equipped weapon, or the unarmed attack, has a button that rolls only its damage.
 - [Added] While a character is in Beastform, the sheet's background shows the form's art.
+- [Added] Drag the items in Favorites to put them in the order you want. New favorites go to the end.
 
 # 0.3.6
 
