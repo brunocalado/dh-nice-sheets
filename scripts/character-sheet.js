@@ -42,6 +42,9 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
  * - Domain cards: `system.recallCost`, `system.inVault` and `system.toggleVault(event, toVault,
  *   isRecall)`, which asks for the Stress in a dialog of its own when `isRecall` is set.
  * - An item's `system.actions`, and each action's `cost` entries (`key`, `value`).
+ * - Damage alone, as the system's "Damage" menu entry rolls it: `attack.prepareConfig(event)`, then
+ *   `attack.workflow.get("damage").execute(config, null, true)`. The character's own attack (unarmed
+ *   or the Beastform's) sits on a `[data-type="attack"]` row.
  * - Coins drag from `.currency[data-currency] .drag-handle` (the base actor sheet's `dragDrop` and
  *   `_onDragStart`).
  * - Action names in the templates, among them `toggleArmorMangement` (the system's spelling).
@@ -181,6 +184,7 @@ export function defineNiceCharacterSheet() {
         viewLevelups: NiceCharacterSheet.#onViewLevelUps,
         niceToggleFavorite: NiceCharacterSheet.#onToggleFavorite,
         niceRecallCard: NiceCharacterSheet.#onRecallCard,
+        niceRollDamage: NiceCharacterSheet.#onRollDamage,
         niceToggleCollapse: NiceCharacterSheet.#onToggleCollapse,
         niceToggleGroup: toggleGroup,
         niceToggleResource: NiceCharacterSheet.#onToggleResource,
@@ -702,6 +706,31 @@ export function defineNiceCharacterSheet() {
     }
 
     /**
+     * Roll an attack's damage without the attack roll, the way the system's "Damage" menu entry does.
+     * @this {NiceCharacterSheet}
+     * @type {ApplicationClickAction}
+     */
+    static async #onRollDamage(event, target) {
+      const attack = this.#attackOf(target.closest(".inventory-item"));
+      const config = await attack?.prepareConfig(event);
+      if (!config) return;
+      config.roll = null;
+      config.hasRoll = false;
+      await attack.workflow.get("damage").execute(config, null, true);
+    }
+
+    /**
+     * The attack behind an equipment row: the equipped weapon's, or the character's own (unarmed, or
+     * the Beastform's) on the row the system shows when no weapon is equipped.
+     * @param {HTMLElement} row
+     */
+    #attackOf(row) {
+      if (row.dataset.type === "attack") return this.document.system.attack;
+      const item = this.document.items.get(row.dataset.itemId);
+      return item?.type === "weapon" && item.system.equipped ? item.system.attack : null;
+    }
+
+    /**
      * Collapse the sheet to its sidebar, or expand it back. Only the window class and width change,
      * so nothing re-renders: the sidebar always carries the traits strip and the Hope card, and
      * the CSS shows them while collapsed. The choice is saved per actor in this browser.
@@ -889,6 +918,7 @@ export function defineNiceCharacterSheet() {
       if (this.isEditable) {
         this.#addFavoriteStars();
         this.#addRecallButtons();
+        this.#addDamageButtons();
       }
       this.#addHopeCosts();
       this.element.querySelector(".nice-notes textarea")
@@ -977,6 +1007,26 @@ export function defineNiceCharacterSheet() {
         button.dataset.tooltip = game.i18n.format("DH_NICE_SHEETS.Recall.tooltip", { cost });
         button.innerHTML = '<i class="fa-solid fa-bolt" inert></i>';
         button.append(`${game.i18n.localize("DAGGERHEART.APPLICATIONS.ContextMenu.recall")} ${cost}`);
+        controls.prepend(button);
+      }
+    }
+
+    /**
+     * Give the equipped weapons, or the attack used without one, a button that rolls only damage. It
+     * carries no formula, to keep these rows short; the item tooltip has it.
+     */
+    #addDamageButtons() {
+      const rows = ".nice-sidebar .equipment-section .inventory-item, .tab.inventory .inventory-item[data-type=\"weapon\"]";
+      for (const row of this.element.querySelectorAll(rows)) {
+        const controls = row.querySelector(".controls");
+        controls?.querySelector(":scope > .nice-damage-roll")?.remove();
+        const damage = this.#attackOf(row)?.damage;
+        if (!controls || !(damage?.main || Object.keys(damage?.resources ?? {}).length)) continue;
+        const button = document.createElement("a");
+        button.className = "nice-damage-roll";
+        button.dataset.action = "niceRollDamage";
+        button.dataset.tooltip = "DH_NICE_SHEETS.DamageRoll.tooltip";
+        button.innerHTML = '<i class="fa-solid fa-burst" inert></i>';
         controls.prepend(button);
       }
     }

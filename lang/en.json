@@ -22,6 +22,9 @@
     "HopeCost": {
       "tooltip": "Costs {cost} Hope"
     },
+    "DamageRoll": {
+      "tooltip": "Roll damage only"
+    },
     "Collapse": {
       "collapse": "Collapse to the sidebar",
       "expand": "Expand the sheet"

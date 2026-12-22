@@ -2,6 +2,7 @@
 
 - [Added] Cards in the Vault have a Recall button that marks their Stress cost and moves them to the loadout.
 - [Added] Features and loadout cards that cost Hope show the cost in a gem, lit while you have enough.
+- [Added] The equipped weapon, or the unarmed attack, has a button that rolls only its damage.
 
 # 0.3.6
 
