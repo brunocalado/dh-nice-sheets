@@ -138,7 +138,7 @@
 
 {{#*inline "heritage"}}
     {{#if item}}
-        <span class="nice-chip {{sep}}" data-action="editDoc" data-item-uuid="{{item.uuid}}" {{#if (or (eq item.type "ancestry") (eq item.type "community") (eq item.type "subclass"))}}data-tooltip="#item#{{item.uuid}}"{{/if}}><span class="nice-chip-text">{{item.name}}</span></span>
+        <span class="nice-chip {{sep}}" data-action="editDoc" data-item-uuid="{{item.uuid}}" data-tooltip="#item#{{item.uuid}}"><span class="nice-chip-text">{{item.name}}</span></span>
     {{else}}
         <span class="nice-chip missing-header-feature {{sep}}" data-action="openPack" data-key="{{key}}"><span class="nice-chip-text">{{label}}</span></span>
     {{/if}}
