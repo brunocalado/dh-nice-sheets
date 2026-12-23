@@ -133,7 +133,7 @@ Download the [latest release](https://github.com/brunocalado/dh-nice-sheets/rele
 https://github.com/brunocalado/dh-nice-sheets/releases/latest/download/module.json
 ```
 
-It needs Foundry VTT v14 and the Daggerheart system, version 2.13.6 or later.
+It needs Foundry VTT v14 and the Daggerheart system, version 2.14.1 or later.
 
 ## ⚖️ Credits & License
 

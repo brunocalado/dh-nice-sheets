@@ -15,7 +15,7 @@ import {
 import { RING_FLASHES, VitalCards } from "./vital-cards.js";
 
 /*
- * What this sheet relies on from the Daggerheart system, checked against 2.13.6 (same role as the
+ * What this sheet relies on from the Daggerheart system, checked against 2.14.1 (same role as the
  * list at the top of character-sheet.js):
  * - Class path `game.system.api.applications.sheets.actors.Party`.
  * - PARTS ids: the system prepares context by id (`_preparePartContext`: header, partyMembers,

@@ -185,8 +185,10 @@ export class VitalCards {
    * Waiting for the previous update also keeps the next one right: sent earlier, an update back
    * to the value still saved (+1 then −1) would be dropped by Foundry's diff as no change, and an
    * armor step would compute a zero delta. Armor goes through the system, so the change is spread
-   * over the armor sources the way its own sheet does. A value the server did not apply is undone
-   * by rendering the saved one.
+   * over the armor sources the way its own sheet does. Updating `system.resources.armor.value`
+   * instead would reach the same method, but the system doesn't wait for it, so the update would
+   * resolve before the armor is saved. A value the server did not apply is undone by rendering the
+   * saved one.
    * @param {Actor} actor
    * @param {string} key
    */

@@ -11,7 +11,7 @@ import { reportSheetFailure, ringCard, syncLoopingAnimations, track } from "./he
 import { RING_FLASHES, VitalCards } from "./vital-cards.js";
 
 /*
- * What this sheet relies on from the Daggerheart system, checked against 2.13.6 (same role as the
+ * What this sheet relies on from the Daggerheart system, checked against 2.14.1 (same role as the
  * list at the top of character-sheet.js):
  * - Class paths `game.system.api.applications.sheets.actors.Companion` and
  *   `.sheetConfigs.CompanionSettings`; the `settingSheet` getter, overridden as on the character.

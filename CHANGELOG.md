@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Breaking][Changed] Requires Daggerheart 2.14.1.
+
 # 0.4.0
 
 - [Breaking][Changed] Requires Daggerheart 2.13.6.

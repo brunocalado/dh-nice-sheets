@@ -17,7 +17,7 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
 
 /*
  * What this sheet relies on from the Daggerheart system beyond its document data, checked against
- * 2.13.6. None of it is documented API, so when a system update breaks the sheet, start here:
+ * 2.14.1. None of it is documented API, so when a system update breaks the sheet, start here:
  * - Class paths: `game.system.api.applications.sheets.actors.Character` and
  *   `.sheetConfigs.CharacterSettings`.
  * - The `settingSheet` getter of the system's actor sheet, overridden to swap in our settings window.
@@ -40,7 +40,7 @@ import { RING_FLASHES, VitalCards } from "./vital-cards.js";
  *   [data-action="triggerContextMenu"]`, `.item-name`, `.img-portrait`;
  *   and `.character-details`, the heritage context menu's selector.
  * - The loadout and vault pass `showActions=true` to `daggerheart.inventory-items`, as the system's
- *   own loadout does since 2.13, so domain cards show their action buttons.
+ *   own loadout does, so domain cards show their action buttons.
  * - Domain cards: `system.recallCost`, `system.inVault` and `system.toggleVault(event, toVault,
  *   isRecall)`, which asks for the Stress in a dialog of its own when `isRecall` is set.
  * - An item's `system.actions`, and each action's `cost` entries (`key`, `value`).
@@ -201,7 +201,7 @@ export function defineNiceCharacterSheet() {
 
     /**
      * What templates/inventory.hbs passes to the rows of each type's section, besides the quantity.
-     * Since Daggerheart 2.12.8 a row's icon uses the item only when `isUsable` or `showActions` is set.
+     * A row's icon uses the item only when `isUsable` or `showActions` is set.
      */
     static CONTAINER_ROWS = {
       weapon: { isUsable: true },
@@ -965,7 +965,7 @@ export function defineNiceCharacterSheet() {
 
     /**
      * Show a trait's verbs after the delay, or at once when another plaque's just closed.
-     * Reads `CONFIG.DH.ACTOR.abilities[key].verbs`, a Daggerheart internal (checked against 2.13.6).
+     * Reads `CONFIG.DH.ACTOR.abilities[key].verbs`, a Daggerheart internal (checked against 2.14.1).
      * @param {HTMLElement} target  The hovered `.nice-trait`.
      */
     #queueVerbs(target) {

@@ -48,7 +48,7 @@ export const RESOURCE_ICONS = Object.freeze({
 
 /**
  * The companion's level-up options as the Daggerheart system defines them (defaultCompanionTier in
- * module/data/levelTier.mjs, 2.13.6), which the system does not expose: the selection's
+ * module/data/levelTier.mjs, 2.14.1), which the system does not expose: the selection's
  * `optionKey`, the name of its label under `DAGGERHEART.APPLICATIONS.Levelup.options`, how many
  * marks it takes, and its icon. Keep in step with the system. Constructing the system's
  * DhCompanionLevelUp only to read its levelTiers would open its level-up state for a label lookup.
