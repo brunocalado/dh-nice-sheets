@@ -50,6 +50,8 @@ export function ContainerSheetMixin(Base) {
      * loot item with the container flag; it leaves its section for a panel of its own, listing
      * what it holds by type. An item stays loose when its container is gone or when it is
      * equipped: equipping takes it out (see main.js), so this only covers data that predates that.
+     * Other modules read and change `nice.inventory.sections` before it is drawn: the name and each
+     * section's `title`, `type` and `collection` are promised in docs/DEVELOPERS.md.
      * @param {object} [inventory]                      The system's `context.inventory`.
      * @param {Record<string, boolean>} collapsedGroups  Groups this browser shows collapsed.
      */

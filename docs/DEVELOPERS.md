@@ -40,3 +40,32 @@ The hook only fires on the Nice party sheet. To support the system's own party s
 A module can register loot categories in `CONFIG.DH.ITEM.itemCategories`. A category with a `sheetGroup` gets a group of its own in the inventory, and the Nice character and party sheets show it the way the system's sheets do: after Loot, titled with its `sheetGroup`, localized, with no create button. Nothing needs to be registered with Nice Sheets for this.
 
 On the Nice sheets the group can also be collapsed, apart from Loot. Its items are loot like any other, so they can be stored in a container and show among the container's loot. A category without a `sheetGroup` stays in the Loot group.
+
+## Changing the inventory groups before they are drawn
+
+The Nice character and party sheets draw their inventory groups from `context.nice.inventory.sections`, not from the system's `context.inventory.sections`. A module that moves an item to another group, or hides a group, can change that list in Foundry's `preRenderActorSheetV2` hook. The hook runs on every render, after the list is built and before the sheet draws it. Only what this user sees changes, never the item.
+
+You can rely on these keys of each section. They mean the same as in the system's sections:
+
+| Key | Meaning |
+|---|---|
+| `title` | The group's title. A translation key for the four base groups, and the localized `sheetGroup` for a loot category. |
+| `type` | The item type: `weapon`, `armor`, `consumable` or `loot`. Loot categories are `loot` too and come after the plain Loot group, so the first `loot` section is always the plain one. |
+| `collection` | The array of items the group lists, in order. |
+
+Sections can have other keys, which may change without notice. Keep them as they are when you replace a section.
+
+- Items stored in a container are not in any section, because the sheet lists them in the container's panel. A category whose items are all in containers keeps its section, with an empty `collection`.
+- `context.nice` doesn't exist on the system's sheets, and `context.nice.inventory` can be missing on the Nice ones, so check for both.
+
+This example hides a category's group from players on both the system's sheets and the Nice ones:
+
+```js
+Hooks.on("preRenderActorSheetV2", (app, context) => {
+  if (game.user.isGM) return;
+  const title = game.i18n.localize(CONFIG.DH.ITEM.itemCategories["my-category"].sheetGroup);
+  for (const inventory of [context.inventory, context.nice?.inventory]) {
+    if (inventory?.sections) inventory.sections = inventory.sections.filter(section => section.title !== title);
+  }
+});
+```
