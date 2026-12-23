@@ -1,4 +1,4 @@
-# Unreleased
+# 0.5.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
 - [Added] Hovering the class in the sheet's header shows its description, as the subclass, community and ancestry already did.
