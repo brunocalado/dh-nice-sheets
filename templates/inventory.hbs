@@ -30,7 +30,8 @@
         {{/each}}
         {{!-- The system's sections: the four types, then any loot category another module gives
              a group of its own. Those groups always come with `canCreate` false, so the action
-             buttons follow the sheet's `editable` instead. --}}
+             buttons follow the sheet's `editable` instead. Consumables show none, as on the system's sheet: using
+             the item is its action. --}}
         {{#each nice.inventory.sections as |section|}}
             {{> itemSection title=section.title type=section.type groupType=section.groupType
                 collapsed=section.collapsed collection=section.collection canCreate=section.canCreate

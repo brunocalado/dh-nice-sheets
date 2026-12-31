@@ -1,5 +1,6 @@
 # Unreleased
 
+- [Breaking][Changed] Requires Daggerheart 2.15.0.
 - [Fixed] With Daggerheart 2.15, the damage button counts effects that apply only to attacks, like the system's "Damage" menu entry.
 - [Added] Weapons and armor with actions show their action buttons in the Inventory tab, also inside containers, like the system's sheet in Daggerheart 2.15.
 
