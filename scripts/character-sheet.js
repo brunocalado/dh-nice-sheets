@@ -204,8 +204,8 @@ export function defineNiceCharacterSheet() {
      * A row's icon uses the item only when `isUsable` or `showActions` is set.
      */
     static CONTAINER_ROWS = {
-      weapon: { isUsable: true },
-      armor: { isUsable: true },
+      weapon: { showActions: true, isUsable: true },
+      armor: { showActions: true, isUsable: true },
       consumable: { isUsable: true },
       loot: { showActions: true, isUsable: true }
     };

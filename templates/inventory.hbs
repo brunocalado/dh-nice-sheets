@@ -35,7 +35,7 @@
             {{> itemSection title=section.title type=section.type groupType=section.groupType
                 collapsed=section.collapsed collection=section.collection canCreate=section.canCreate
                 isQuantifiable=section.isQuantifiable isUsable=@root.editable
-                showActions=(and @root.editable (eq section.type "loot"))}}
+                showActions=(and @root.editable (ne section.type "consumable"))}}
         {{/each}}
     </div>
 </section>
