@@ -750,10 +750,9 @@ export function defineNiceCharacterSheet() {
      */
     static async #onRollDamage(event, target) {
       const attack = this.#attackOf(target.closest(".inventory-item"));
+      // The config keeps its roll data: conditional damage effects read it to know this is an attack.
       const config = await attack?.prepareConfig(event);
       if (!config) return;
-      config.roll = null;
-      config.hasRoll = false;
       await attack.workflow.get("damage").execute(config, null, true);
     }
 

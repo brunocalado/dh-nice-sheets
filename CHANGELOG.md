@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Fixed] With Daggerheart 2.15, the damage button counts effects that apply only to attacks, like the system's "Damage" menu entry.
+
 # 0.5.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1.
