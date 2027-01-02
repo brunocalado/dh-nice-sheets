@@ -12,7 +12,7 @@ What changes is the layout. Hit Points, Stress and Armor stay in view in a sideb
 
 The sidebar holds the numbers you check during a fight. Hit Points, Stress and Armor Slots are cards with a ring around an icon, one segment per slot and the count in the gap at the bottom. A left click on a card marks one, and a right click clears one. Extra resources, the ones the GM adds in the homebrew settings and the ones a feature grants, appear under Armor as tracks of their own. Below them are Evasion, Proficiency and the damage thresholds, with the Hit Points each band costs. When the Massive Damage variant rule is on, a fourth band shows the value that marks 4 Hit Points.
 
-Further down, the sidebar lists your favorites, your equipped weapons, the domain cards in your loadout, and your experiences. Equipped armor is listed too when it has an action to use. Each experience has a button that sends it to chat, and the other items have that option in their menu. Drag the favorites to put them in the order you want. New ones go to the end.
+Further down, the sidebar lists your favorites, your equipped weapons, the domain cards in your loadout, and your experiences. Equipped armor is not listed, but you can add it to your favorites. Each experience has a button that sends it to chat, and the other items have that option in their menu. Drag the favorites to put them in the order you want. New ones go to the end.
 
 The burst button on an equipped weapon rolls only its damage, both here and in the Inventory tab. With no weapon equipped, the unarmed attack in the sidebar has the same button.
 
@@ -53,7 +53,7 @@ A few rules keep the inventory consistent:
 - **Stop using as container**, or deleting the container, leaves everything it held loose in the inventory.
 - An item dragged from another character, from the sidebar or from a compendium onto a container is stored there as it arrives. This also works when you don't own the other character and the GM's client makes the transfer.
 
-The currencies the GM enabled in the homebrew settings sit next to the search field. The star on an item row pins it to the Favorites section of the sidebar. Items the sidebar already lists, like equipped gear and loadout cards, have no star.
+The currencies the GM enabled in the homebrew settings sit next to the search field. The star on an item row pins it to the Favorites section of the sidebar. Items the sidebar already lists, like equipped weapons and loadout cards, have no star.
 
 When another module sorts loot into categories that the system's sheet shows as groups of their own, the Inventory tab shows those groups too, after Loot.
 
@@ -133,7 +133,7 @@ Download the [latest release](https://github.com/brunocalado/dh-nice-sheets/rele
 https://github.com/brunocalado/dh-nice-sheets/releases/latest/download/module.json
 ```
 
-It needs Foundry VTT v14 and the Daggerheart system, version 2.15.0 or later.
+It needs Foundry VTT v14 and the Daggerheart system, version 2.15.1 or later.
 
 ## ⚖️ Credits & License
 

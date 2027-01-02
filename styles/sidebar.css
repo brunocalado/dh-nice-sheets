@@ -463,7 +463,7 @@
   /* Expanded, every vital takes the small ring, so the four cells of the 2×2 share one height:
      HP and Stress on top, Armor beside the Evasion and Proficiency plaques. Only in the sidebar:
      the party's member cards size their own rings. The fourth cell went to the defenses rather
-     than the equipped items' icons, which repeat the Equipment list below and would put click
+     than the equipped items' icons, which repeat the Attack list below and would put click
      targets inside a card that steps Armor, or Hope, which the player spends from the header. */
   &:not(.nice-collapsed) {
     .nice-sidebar .nice-ring-card {
