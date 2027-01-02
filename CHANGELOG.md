@@ -1,4 +1,4 @@
-# Unreleased
+# 0.5.2
 
 - [Breaking][Changed] Requires Daggerheart 2.15.1.
 - [Changed] The sidebar's Equipment section is now called Attack and lists only the equipped weapons or the unarmed attack, like the system's sheet in Daggerheart 2.15.1. Equipped armor with actions keeps them in the Inventory tab, and can now be added to Favorites.
